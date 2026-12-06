@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YA Labs is an independent app developer in Japan, building and operating mobile applications.">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>YA Labs. — Independent App Developer</title>
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --surface: #fff;
+      --ink: #17211d;
+      --muted: #64716b;
+      --line: #dfe6e1;
+      --accent: #28634d;
+      --accent-soft: #e9f1ec;
+      --dark: #172a22;
+      --max: 1080px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 3px solid #7eaa91; outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    header { padding: 24px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.12rem; font-weight: 760; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .9rem; }
+    .hero { padding: clamp(68px, 11vw, 132px) 0 92px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .74rem; font-weight: 750; }
+    h1 { max-width: 850px; margin: 18px 0 22px; font-size: clamp(2.7rem, 7vw, 5.8rem); line-height: 1.04; letter-spacing: -.065em; font-weight: 760; }
+    .hero p { max-width: 700px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); margin: 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; color: #435149; font-size: .82rem; background: rgba(255,255,255,.55); }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.05em; line-height: 1.15; }
+    .section-kicker { margin: 0 0 8px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .section-note { max-width: 420px; margin: 0; color: var(--muted); font-size: .94rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 54px; }
+    .about-copy { max-width: 650px; color: #46534c; }
+    .about-copy p:first-child { margin-top: 0; }
+    .stack { display: flex; flex-wrap: wrap; gap: 9px; align-content: start; }
+    .stack span { padding: 9px 13px; border-radius: 8px; background: var(--accent-soft); color: #315541; font-size: .86rem; }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 330px; padding: 25px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .project.featured { border-color: #a9c5b3; box-shadow: 0 14px 40px rgba(30,65,46,.07); }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 28px; }
+    .number { color: #8a9890; font-size: .78rem; letter-spacing: .12em; }
+    .tag { padding: 5px 9px; border-radius: 999px; color: var(--accent); background: var(--accent-soft); font-size: .7rem; font-weight: 750; }
+    .project h3 { margin: 0 0 11px; font-size: 1.35rem; letter-spacing: -.035em; }
+    .project p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .project .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 28px; font-size: .85rem; font-weight: 680; }
+    .text-link { color: var(--accent); }
+    .ai-panel { display: grid; grid-template-columns: .85fr 1.15fr; gap: 44px; padding: 34px; border-radius: 17px; background: var(--dark); color: #f5f8f5; }
+    .ai-panel .section-kicker { color: #a7d0b5; }
+    .ai-panel p { color: #c5d2ca; margin: 0; }
+    .ai-panel h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .ai-detail { border-left: 1px solid #52665b; padding-left: 28px; }
+    .ai-detail strong { color: #fff; }
+    .ai-detail p + p { margin-top: 14px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .9rem; font-weight: 650; }
+    .button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+    footer { padding: 34px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .footer-brand { min-width: 180px; }
+    .footer-brand p { margin: 6px 0 0; }
+    .legal-groups { display: flex; flex-wrap: wrap; gap: 34px; }
+    .legal-group strong { display: block; color: var(--ink); margin-bottom: 8px; }
+    .legal-group ul { list-style: none; padding: 0; margin: 0; }
+    .legal-group li + li { margin-top: 5px; }
+    .legal-group a { text-decoration: underline; text-decoration-color: #c5d0c9; text-underline-offset: 3px; }
+    .copyright { width: 100%; padding-top: 18px; margin-top: 8px; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .navlinks { gap: 13px; font-size: .82rem; }
+      .about-grid, .ai-panel { grid-template-columns: 1fr; gap: 26px; }
+      .projects { grid-template-columns: 1fr; }
+      .project { min-height: 270px; }
+      .ai-detail { border-left: 0; border-top: 1px solid #52665b; padding: 22px 0 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 14px; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      header { padding: 18px 0; }
+      .navlinks { gap: 10px; }
+      .navlinks a:nth-child(2) { display: none; }
+      .hero { padding: 66px 0 72px; }
+      section { padding: 60px 0; }
+      .ai-panel { padding: 25px; }
+      .legal-groups { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="YA Labs home">YA <span>Labs.</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#ai">AI &amp; Research</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="eyebrow">Independent App Developer · Japan</div>
+      <h1>Building useful<br>digital experiences.</h1>
+      <p>YA Labs is an independent app developer in Japan, creating and operating Android applications with Flutter and Firebase. Our projects span multiplayer games, social experiences, and guided relaxation.</p>
+      <div class="hero-meta" aria-label="Core technologies">
+        <span class="pill">Flutter</span>
+        <span class="pill">Dart</span>
+        <span class="pill">Firebase</span>
+        <span class="pill">Google Cloud</span>
+        <span class="pill">Android</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">01 / About</p><h2>Independent development.<br>From idea to release.</h2></div>
+          <p class="section-note">From product planning and implementation to release and ongoing improvement.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>YA Labs builds and operates its own mobile apps from Japan. Development is centered on Flutter, with Firebase and Google Cloud used where an app needs accounts, shared data, backend processing, or scheduled tasks.</p>
+            <p>The projects take different approaches to product design: competitive multiplayer systems for games, and a privacy-conscious, device-based experience for relaxation practice.</p>
+          </div>
+          <div class="stack" aria-label="Technology stack">
+            <span>Flutter / Dart</span><span>Riverpod</span><span>Firebase Auth</span>
+            <span>Cloud Firestore</span><span>Cloud Functions</span><span>Firebase Cloud Messaging</span>
+            <span>Google Play Billing</span><span>AdMob</span><span>Analytics</span>
+            <span>Crashlytics</span><span>Performance Monitoring</span><span>TypeScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">02 / Selected Projects</p><h2>Apps built and published.</h2></div>
+          <p class="section-note">Three Android apps are published on Google Play.</p>
+        </div>
+        <div class="projects">
+          <article class="project featured">
+            <div class="project-top"><span class="number">PROJECT 01</span><span class="tag">Featured project</span></div>
+            <h3>IT'S正解</h3>
+            <p>A multiplayer prediction game. Players try to guess the answer that most other people will give—not a factual answer, but the crowd's most popular response. Scores contribute to seasonal rankings.</p>
+            <div class="links">
+              <a class="text-link" href="https://play.google.com/store/apps/details?id=com.yalabs.quizsoreseikai" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="number">PROJECT 02</span><span class="number">GAME</span></div>
+            <h3>O-GIRI:RANK</h3>
+            <p>A comedy ranking game where players submit humorous answers to prompts and rate other players' submissions. It ranks both creative answers and the ability to recognize a good joke.</p>
+            <div class="links">
+              <a class="text-link" href="https://play.google.com/store/apps/details?id=com.yalabs.ogirirank" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="number">PROJECT 03</span><span class="number">WELLNESS</span></div>
+            <h3>RelaxNavi</h3>
+            <p>A guided relaxation app for autogenic training. It combines spoken practice formulas with background audio and keeps practice history on the device without requiring a user account.</p>
+            <div class="links">
+              <a class="text-link" href="https://play.google.com/store/apps/details?id=com.yuichi.autogenic_training_app" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai">
+      <div class="wrap">
+        <div class="ai-panel">
+          <div>
+            <p class="section-kicker">03 / AI &amp; Research</p>
+            <h2>Exploring practical AI in real products.</h2>
+          </div>
+          <div class="ai-detail">
+            <p><strong>Current approach in IT'S正解</strong></p>
+            <p>Answers are currently grouped by exact text after trimming leading and trailing spaces. Spelling variations, synonyms, and typos remain separate. This keeps the scoring rule explicit and predictable.</p>
+            <p><strong>Planned direction</strong></p>
+            <p>A future enhancement is to group answers that express the same meaning even when their wording differs. This capability is not implemented yet. We are interested in evaluating language models such as Grok for semantic analysis, while keeping final scoring and ranking under server-side control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">04 / Links</p><h2>Explore YA Labs.</h2></div>
+          <p class="section-note">Explore the published apps and development profile.</p>
+        </div>
+        <div class="links-row">
+          <a class="button primary" href="https://github.com/yuichi0520" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <strong>YA Labs.</strong>
+        <p>Independent App Developer · Japan</p>
+      </div>
+      <div class="copyright">© YA Labs.</div>
+    </div>
+  </footer>
+</body>
+</html>
